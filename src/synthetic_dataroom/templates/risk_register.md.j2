@@ -1,0 +1,10 @@
+# Risk Register
+
+{% for risk in dataset.risks %}
+## {{ risk.id }} — {{ risk.title }}
+
+- **Severity:** {{ risk.severity }}
+- **Description:** {{ risk.description }}
+- **Source documents:** {{ risk.source_documents | join(", ") }}
+
+{% endfor %}

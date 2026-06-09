@@ -1,0 +1,32 @@
+# Company Profile: {{ dataset.company.name }}
+
+## Overview
+
+{{ dataset.company.description }}
+
+## Basic information
+
+| Field | Value |
+|---|---|
+| Industry | {{ dataset.company.industry }} |
+| Founded | {{ dataset.company.founded_year }} |
+| Headquarters | {{ dataset.company.headquarters }} |
+| Clinic locations | {{ dataset.company.locations | length }} |
+
+## Locations
+
+{% for location in dataset.company.locations %}
+- {{ location }}
+{% endfor %}
+
+## Major revenue relationships
+
+{% for customer in dataset.customers %}
+- **{{ customer.name }}** — {{ customer.segment }}, ${{ "%.1f"|format(customer.annual_revenue_millions) }}M annual revenue, renewal: {{ customer.renewal_date }}
+{% endfor %}
+
+## Major vendors
+
+{% for vendor in dataset.vendors %}
+- **{{ vendor.name }}** — {{ vendor.service }}, ${{ "%.2f"|format(vendor.annual_spend_millions) }}M annual spend, renewal: {{ vendor.renewal_date }}, risk: {{ vendor.risk_level }}
+{% endfor %}

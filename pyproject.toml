@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "synthetic-dataroom-generator"
+version = "0.1.0"
+description = "Generate realistic synthetic business datarooms for RAG, AI analyst, and context-graph evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "synthetic-dataroom-generator contributors"}
+]
+keywords = ["rag", "evaluation", "synthetic-data", "dataroom", "due-diligence", "ai-agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "typer>=0.12.0",
+  "pydantic>=2.6.0",
+  "jinja2>=3.1.0",
+  "openpyxl>=3.1.0",
+  "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.5.0",
+]
+
+[project.scripts]
+synthetic-dataroom = "synthetic_dataroom.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/synthetic_dataroom"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/synthetic_dataroom/templates" = "synthetic_dataroom/templates"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

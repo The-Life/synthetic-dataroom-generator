@@ -1,0 +1,20 @@
+# Q1 Board Update — {{ dataset.company.name }}
+
+## Executive summary
+
+Northstar Dental Group continues to expand across regional markets while facing operational pressure from vendor dependency, payor concentration, and provider recruiting.
+
+## 2025 revenue by category
+
+{% for line in dataset.revenue_lines if line.year == 2025 %}
+- {{ line.category }}: ${{ "%.1f"|format(line.revenue_millions) }}M
+{% endfor %}
+
+Total 2025 revenue: ${{ "%.1f"|format(dataset.revenue_total(2025)) }}M
+
+## Board discussion items
+
+1. Reconcile revenue growth language in management materials against the revenue workbook.
+2. Review CloudDent renewal terms before 2025-09-30.
+3. Evaluate revenue-cycle delays tied to Midwest Dental Benefits Network.
+4. Prioritize provider recruiting in Indianapolis and Louisville.

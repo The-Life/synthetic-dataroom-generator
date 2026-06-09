@@ -1,0 +1,20 @@
+# Customer Contract Summary: {{ customer.name }}
+
+## Contract overview
+
+- **Company:** {{ dataset.company.name }}
+- **Customer/payor:** {{ customer.name }}
+- **Segment:** {{ customer.segment }}
+- **Annual revenue contribution:** ${{ "%.1f"|format(customer.annual_revenue_millions) }}M
+- **Contract start:** {{ customer.contract_start }}
+- **Renewal date:** {{ customer.renewal_date }}
+
+## Notes
+
+{{ customer.notes }}
+
+## Diligence considerations
+
+- Confirm whether renewal terms preserve current reimbursement rates.
+- Validate claims payment cycle and denial rates.
+- Assess whether the relationship creates concentration risk.

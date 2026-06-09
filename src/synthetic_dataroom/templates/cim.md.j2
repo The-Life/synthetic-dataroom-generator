@@ -1,0 +1,36 @@
+# Confidential Information Memorandum Summary
+
+## {{ dataset.company.name }}
+
+{{ dataset.company.name }} is a regional dental services organization headquartered in {{ dataset.company.headquarters }}.
+
+## Investment highlights
+
+- Operates {{ dataset.company.locations | length }} markets across the Midwest.
+- Diversified service mix across general dentistry, hygiene, orthodontics, and implants.
+- Management reports strong 2025 performance and claims **18.0% year-over-year revenue growth**.
+- Revenue is supported by recurring insurance payor relationships and increasing self-pay implant demand.
+
+## Management-reported revenue summary
+
+Management describes 2025 as a breakout year, citing 18.0% revenue growth, improved provider utilization, and higher implant attach rates.
+
+> Diligence note: compare this narrative with `revenue_summary.xlsx` before relying on the stated growth rate.
+
+## Customer and payor overview
+
+{% for customer in dataset.customers %}
+### {{ customer.name }}
+
+- Segment: {{ customer.segment }}
+- Annual revenue: ${{ "%.1f"|format(customer.annual_revenue_millions) }}M
+- Renewal date: {{ customer.renewal_date }}
+- Notes: {{ customer.notes }}
+
+{% endfor %}
+
+## Key diligence questions
+
+- Is reported revenue growth consistent across management materials and financial workbooks?
+- Are top payor relationships at risk during the next 12 months?
+- Is the CloudDent dependency appropriately reflected in IT and operational risk planning?

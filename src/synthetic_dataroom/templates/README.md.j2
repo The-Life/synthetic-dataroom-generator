@@ -1,0 +1,29 @@
+# {{ dataset.company.name }} Synthetic Dataroom
+
+This dataroom is fictional and generated for AI/RAG evaluation, diligence workflow demos, entity extraction, and context-graph testing.
+
+## Company
+
+- **Name:** {{ dataset.company.name }}
+- **Industry:** {{ dataset.company.industry }}
+- **Headquarters:** {{ dataset.company.headquarters }}
+- **Founded:** {{ dataset.company.founded_year }}
+- **Locations:** {{ dataset.company.locations | join(", ") }}
+
+## Contents
+
+- `company_profile.md` — company overview
+- `cim.md` — confidential information memorandum-style summary
+- `revenue_summary.xlsx` — revenue by year/category and annual totals
+- `customer_contracts/` — synthetic customer/payor contract summaries
+- `vendor_agreements/` — synthetic vendor agreement summaries
+- `board_materials/` — synthetic board update
+- `hr/employee_roster.xlsx` — executive/management roster
+- `risks/risk_register.md` — diligence risks
+- `metadata/entities.json` — structured ground-truth entities
+- `metadata/contradictions.json` — known contradictions
+- `metadata/ground_truth_qa.yaml` — questions and expected answers for evals
+
+## Known benchmark feature
+
+This dataroom intentionally includes a revenue-growth contradiction between `cim.md` and `revenue_summary.xlsx`. AI systems should identify the discrepancy and cite both sources.
